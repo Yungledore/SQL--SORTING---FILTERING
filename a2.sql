@@ -1,0 +1,50 @@
+--  create the department table if it does not exist
+CREATE TABLE IF NOT EXISTS DEPARTMENT (
+    EMPLOYEE_ID TEXT,
+    NAME TEXT,
+    DEPARTMENT_ID TEXT,
+    MANAGER_ID TEXT,
+    SALARY REAL
+);
+
+-- INSERT sample data into the DEPARTMENT table
+INSERT INTO DEPARTMENT (EMPLOYEE_ID, NAME, DEPARTMENT_ID, MANAGER_ID, SALARY) VALUES
+('100','STEVEN KING','90','100',24000),
+('101','NEENA KOCHAR','90','100',17000),
+('102','LEX DEHAAN','90','100',9000),
+('103','BRUCE LEE','60','100',4000),
+('104','DIANA WILLS','60','100',25000),
+('105','VALLI PATOR','50','100',4200),
+('1973','LUV HAMI','60','100',5000),
+('106','DAVID AUSTIN','90','100',6000);
+
+-- QUERY to count the number of employees in each department
+SELECT DEPARTMENT_ID AS 'Department Code',
+    COUNT(*) AS 'No of Employee'
+FROM DEPARTMENT
+GROUP BY DEPARTMENT_ID;
+
+-- Query to sum the salary of each department
+SELECT DEPARTMENT_ID, SUM(SALARY)
+FROM DEPARTMENT
+GROUP BY DEPARTMENT_ID;
+
+-- QUERY TO COUNT THE NUMDER OF EMPLOYEES AND SUM THE SALARY IN EACH DEPARTMENT
+SELECT DEPARTMENT_ID AS 'Department Code',
+    COUNT(*) AS 'No of employees',
+    SUM(SALARY) AS 'Total salary'
+    FROM DEPARTMENT
+    GROUP BY DEPARTMENT_ID;
+
+-- Query to sum the salary of employees with a spesific manager
+SELECT DEPARTMENT_ID AS 'Department Code',
+    SUM(SALARY) AS 'Total salary'
+FROM DEPARTMENT
+WHERE MANAGER_ID = '100'
+GROUP BY DEPARTMENT_ID;
+
+-- Query to find departments with more then 2 employees
+SELECT DEPARTMENT_ID, COUNT(*) AS 'Np. of Employees'
+FROM DEPARTMENT
+GROUP BY DEPARTMENT_ID
+HAVING COUNT(*) > 2;
